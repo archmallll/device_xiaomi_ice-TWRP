@@ -22,7 +22,7 @@
 /otp                emmc      /dev/block/by-name/otp                                                flags=display="otp"
 /persistent         emmc      /dev/block/by-name/frp                                                flags=display="persistent"
 /nvram              emmc      /dev/block/by-name/nvram                                              flags=display="nvram"
-/proinfo            emmc      /dev/block/by-name/proinfo                                             flags=display="proinfo"
+/proinfo            emmc      /dev/block/by-name/proinfo                                            flags=display="proinfo"
 /bootloader         emmc      /dev/block/by-name/lk                                                 flags=display="bootloader"
 /bootloader2        emmc      /dev/block/by-name/lk2                                                flags=display="bootloader2"
 /gz1                emmc      /dev/block/by-name/gz1                                                flags=display="gz1"
@@ -42,5 +42,5 @@
 /spmfw              emmc      /dev/block/by-name/spmfw                                              flags=display="spmfw"
 
 # Removable storage
-/external_sd        auto      /devices/platform/externdevice*                                                    flags=display="MicroSD Card";storage;wipeingui;removable;fsflags="utf8"
-/usb-otg            auto      /devices/platform/mt_usb*                                                           flags=display="USB-Storage";storage;wipeingui;removable;fsflags="utf8"
+/external_sd        auto      /devices/platform/externdevice*                                       flags=display="MicroSD Card";storage;wipeingui;removable;fsflags="utf8"
+/usb-otg            auto      /devices/platform/mt_usb*                                             flags=display="USB-Storage";storage;wipeingui;removable;fsflags="utf8"
