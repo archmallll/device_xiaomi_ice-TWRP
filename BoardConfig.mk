@@ -113,6 +113,8 @@ TW_INCLUDE_RESETPROP := true
 
 # TWRP Configs
 RECOVERY_SDCARD_ON_DATA := true
+OF_FLASHLIGHT_ENABLE := 1
+OF_FL_PATH1 := /dev/flashlight
 TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
 TW_DEFAULT_BRIGHTNESS := 1200
 TW_EXCLUDE_DEFAULT_USB_INIT := true
@@ -123,8 +125,9 @@ TW_NO_SCREEN_BLANK := true
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_THEME := portrait_hdpi
 TW_USE_TOOLBOX := true
-TW_Y_OFFSET := 60
-TW_H_OFFSET := -60
+# Match portrait_hdpi's 9:16 theme to the device's 20:9 panel without stretching.
+TW_Y_OFFSET := 160
+TW_H_OFFSET := -320
 TWRP_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD := true
 TARGET_USES_MKE2FS := true

@@ -7,6 +7,10 @@ on early-init
     start adbd
 
 on post-fs
+    mount tmpfs tmpfs /tmp remount size=512M
+    mkdir /dev/flashlight 0755 root root
+    symlink /sys/devices/platform/flashlights_ocp8132/torch_brightness /dev/flashlight/brightness
+    chmod 0666 /sys/devices/platform/flashlights_ocp8132/torch_brightness
     start boot-hal-1-2
 
     # Support A/B feature for emmc boot region
