@@ -7,10 +7,7 @@ on early-init
     start adbd
 
 on post-fs
-    mount tmpfs tmpfs /tmp remount size=512M
-    mkdir /dev/flashlight 0755 root root
-    symlink /sys/devices/platform/flashlights_ocp8132/torch_brightness /dev/flashlight/brightness
-    chmod 0666 /sys/devices/platform/flashlights_ocp8132/torch_brightness
+    mount tmpfs tmpfs /tmp remount size=1G
     start boot-hal-1-2
 
     # Support A/B feature for emmc boot region
@@ -115,5 +112,8 @@ on property:twrp.decrypt.done=true && property:twrp.all.users.decrypted=true
     stop vendor.gatekeeper-1-0
 
 on boot
+    mkdir /dev/flashlight 0755 root root
+    symlink /sys/devices/platform/flashlights_ocp8132/torch_brightness /dev/flashlight/brightness
+    chmod 0666 /sys/devices/platform/flashlights_ocp8132/torch_brightness
     start health-hal-2-1
     setprop sys.usb.config adb

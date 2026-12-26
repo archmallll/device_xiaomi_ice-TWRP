@@ -125,9 +125,8 @@ TW_NO_SCREEN_BLANK := true
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_THEME := portrait_hdpi
 TW_USE_TOOLBOX := true
-# Match portrait_hdpi's 9:16 theme to the device's 20:9 panel without stretching.
-TW_Y_OFFSET := 160
-TW_H_OFFSET := -320
+TW_Y_OFFSET := 60
+TW_H_OFFSET := -60
 TWRP_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD := true
 TARGET_USES_MKE2FS := true
