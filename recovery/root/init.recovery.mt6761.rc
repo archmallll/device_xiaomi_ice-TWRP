@@ -8,6 +8,7 @@ on early-init
 
 on post-fs
     mount tmpfs tmpfs /tmp remount size=1G
+    start fix_tmp_repack
     start boot-hal-1-2
 
     # Support A/B feature for emmc boot region
@@ -51,6 +52,14 @@ on property:vendor.mtk.boot1_linkc=1
 
 on init
     export LD_LIBRARY_PATH /system/lib:/vendor/lib:/vendor/lib/hw
+
+service fix_tmp_repack /system/bin/sh /system/bin/fix_tmp_repack.sh --boot
+    class core
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
 
 service mtk.plpath.utils.link /system/bin/mtk_plpath_utils
     class main
